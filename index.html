@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>VR Launcher Móvil Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-animation-component@5.1.2/dist/aframe-animation-component.min.js"></script>
+</head>
+<body>
+  <a-scene embedded vr-mode-ui="enabled: true"><!-- Cámara -->
+<a-entity position="0 1.6 0">
+  <a-camera wasd-controls-enabled="false">
+    <a-cursor fuse="true" fuse-timeout="800"
+      geometry="primitive: ring; radiusInner: 0.01; radiusOuter: 0.02"
+      material="color: cyan; shader: flat">
+    </a-cursor>
+  </a-camera>
+</a-entity>
+
+<!-- Fondo -->
+<a-sky color="#050a1a"></a-sky>
+
+<!-- Sonido -->
+<a-assets>
+  <audio id="click" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_29c22e2d1f.mp3"></audio>
+</a-assets>
+
+<!-- Panel central -->
+<a-entity position="0 1.5 -3">
+
+  <a-box position="-1.2 0 0" color="#00e676" depth="0.25" height="0.6" width="0.6"
+    sound="on: click; src: #click"
+    animation="property: rotation; to: 0 360 0; loop: true; dur: 6000"
+    onclick="window.location.href='https://example.com'">
+    <a-text value="APP 1" align="center" position="0 0 0.3" color="#000"></a-text>
+  </a-box>
+
+  <a-box position="0 0 0" color="#2979ff" depth="0.25" height="0.6" width="0.6"
+    sound="on: click; src: #click"
+    animation="property: scale; dir: alternate; dur: 1000; loop: true; to: 1.1 1.1 1.1"
+    onclick="window.location.href='https://aframe.io'">
+    <a-text value="APP 2" align="center" position="0 0 0.3" color="#fff"></a-text>
+  </a-box>
+
+  <a-box position="1.2 0 0" color="#ff5252" depth="0.25" height="0.6" width="0.6"
+    sound="on: click; src: #click"
+    animation="property: position; dir: alternate; dur: 800; loop: true; to: 1.2 0.1 0"
+    onclick="window.location.href='https://google.com'">
+    <a-text value="APP 3" align="center" position="0 0 0.3" color="#fff"></a-text>
+  </a-box>
+
+</a-entity>
+
+  </a-scene>
+</body>
+</html>
